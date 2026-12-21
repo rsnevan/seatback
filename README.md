@@ -1,7 +1,7 @@
 # Seatback
 
 A seat-back flight map for Android TV / Google TV. Press the **green button** on the remote, from any app
-(Netflix, live TV, YouTube), and a card with the flight you're following appears in the corner of the screen,
+(Netflix or live TV included), and a card with the flight you're following appears in the corner of the screen,
 like the map on an in-flight entertainment screen. Press it again to hide it.
 
 ![In flight](docs/in-flight.png)
@@ -10,11 +10,12 @@ Built for the family to follow someone's flights home from the living room TV, w
 
 ## What the card shows
 
-- **The map:** the current leg's great-circle route, the path actually flown, and the plane at its live position, pointing along its real heading, over offline country outlines with the nearest cities labelled.
-- **The numbers:** height, ground speed, km to go, time left, landing time, and arrival at the final stop.
-- **Delays:** "On time", "35 min late" or "5 min early" (red from 45 minutes, or for cancelled and diverted flights), and changed times shown next to the original ("Lands (was 20:40)").
-- **Connections:** a strip of every stop on the trip, filled in as each leg is flown.
-- **Clocks:** every time in the TV's own time zone.
+The map has the current leg's great-circle route, the path actually flown, and the plane at its live position
+pointing along its real heading, over offline country outlines with the nearest cities labelled. Under it are
+height, ground speed, km to go, time left, landing time and arrival at the final stop. A tag says how late or
+early the leg is running (red from 45 minutes late, or when cancelled or diverted), and a changed time shows the
+original next to it ("Lands (was 20:40)"). A strip along the bottom has every stop on the trip and fills in as
+each leg is flown. All times are in the TV's own time zone.
 
 Before take-off it counts down to departure. Between legs it shows the stop and the next departure.
 
@@ -22,10 +23,17 @@ Before take-off it counts down to departure. Between legs it shows the stop and 
 
 ## Accuracy
 
-- **Positions:** Flightradar24's public feed (the one its website uses) gives the live position and the full flown trail. When that has no recent fix, the open ADS-B feeds [adsb.lol](https://adsb.lol) and [adsb.fi](https://adsb.fi) are asked by callsign.
-- **Between reports:** the plane is moved on every second from its last report, along its heading at its last ground speed, so it glides instead of jumping.
-- **No signal:** over deserts and oceans with no receivers, after two minutes without a report it is carried along the great circle to the destination at its last speed. It stops 20 km short until the next report, and the card says it's an estimate and for how long.
-- **Polling:** every 15 seconds while airborne and the card is up, every minute otherwise, and never while the card is hidden.
+Flightradar24's public feed (the one its website uses) gives the live position and the whole flown trail. When
+it has no recent fix, the open ADS-B feeds [adsb.lol](https://adsb.lol) and [adsb.fi](https://adsb.fi) are asked
+by callsign.
+
+Between reports the plane is moved on every second from its last report, along its heading at its last ground
+speed, so it glides instead of jumping. Over deserts and oceans with no receivers, after two minutes without a
+report it's carried along the great circle to the destination at its last speed, stopping 20 km short until the
+next report, and the card says it's an estimate and for how long.
+
+The feeds are polled every 15 seconds while the plane is in the air and the card is up, every minute otherwise,
+and not at all while the card is hidden.
 
 ## Trips
 
@@ -86,8 +94,10 @@ These broadcasts need the DUMP permission, which only the ADB shell and the syst
 
 ## Data
 
-- **Map:** country outlines and city names are from [Natural Earth](https://www.naturalearthdata.com) (public domain), 1:50m, simplified by `tools/make_map.py` and `tools/make_places.py`.
-- **Flights:** flight data is from Flightradar24's public web feed and the adsb.lol and adsb.fi APIs. Seatback is a personal project and isn't affiliated with any of them. Their terms apply to the data, and Flightradar24's feed isn't an official API and may change.
+Country outlines and city names are from [Natural Earth](https://www.naturalearthdata.com) (public domain),
+1:50m, simplified by `tools/make_map.py` and `tools/make_places.py`. Flight data is from Flightradar24's public
+web feed and the adsb.lol and adsb.fi APIs. Their terms apply to that data. Seatback is a personal project with
+no link to any of them, and Flightradar24's feed isn't an official API, so it may change.
 
 ## Licence
 
